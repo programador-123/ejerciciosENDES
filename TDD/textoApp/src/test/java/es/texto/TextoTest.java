@@ -10,7 +10,7 @@ import org.junit.jupiter.api.DisplayName;
 
 
 @DisplayName("Texto (TDD) - Pruebas unitarias JUnit 5")
-class TextoTest {
+public class TextoTest {
 
     private Texto texto;
 
@@ -23,7 +23,7 @@ class TextoTest {
     // -------------------------
     // CONSTRUCTORES
     // -------------------------
-
+    
     @Test
     @DisplayName("Constructor(maxLongitud): crea texto vacío con longitud 0 y max configurado")
     void constructorSoloMax_creaTextoVacio() {
@@ -35,7 +35,7 @@ class TextoTest {
         int longitud = texto.longitud();
         assertEquals(longitudEsperada, longitud, "La longitud inicial debe ser 0");
     }
-/*
+
     @Test
     @DisplayName("Constructor(maxLongitud): lanza excepción si maxLongitud <= 0 (mensaje comprobado)")
     void constructorSoloMax_maxInvalido_lanzaExcepcion() {
@@ -52,7 +52,7 @@ class TextoTest {
         String mensajeNeg = exNeg.getMessage();
         assertEquals(mensajeEsperadoNeg, mensajeNeg, "Mensaje de error incorrecto para maxLongitud<0");
     }
-
+    
     @Test
     @DisplayName("Constructor(contenidoInicial, maxLongitud): inicializa contenido y longitud correctamente")
     void constructorConContenido_inicializaCorrectamente() {
@@ -70,14 +70,13 @@ class TextoTest {
     @Test
     @DisplayName("Constructor(contenidoInicial, maxLongitud): lanza excepción si contenidoInicial es null")
     void constructorConContenido_null_lanzaExcepcion() {
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> new Texto(null, 5),
-                "Debe lanzar IllegalArgumentException si contenidoInicial es null");
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> new Texto(null, 5));
 
         String mensajeEsperado = "contenidoInicial no puede ser null";
         String mensaje = ex.getMessage();
         assertEquals(mensajeEsperado, mensaje, "Mensaje de error incorrecto para contenidoInicial null");
     }
- 
+    
     @Test
     @DisplayName("Constructor(contenidoInicial, maxLongitud): lanza excepción si contenidoInicial supera maxLongitud")
     void constructorConContenido_superaMax_lanzaExcepcion() {
@@ -88,7 +87,7 @@ class TextoTest {
         String mensaje = ex.getMessage();
         assertEquals(mensajeEsperado, mensaje, "Mensaje de error incorrecto cuando el contenido inicial excede el máximo");
     }
-   
+    /*
     @Test
     @DisplayName("Constructor(contenidoInicial, maxLongitud): lanza excepción si maxLongitud <= 0 (mensaje comprobado)")
     void constructorConContenido_maxInvalido_lanzaExcepcion() {

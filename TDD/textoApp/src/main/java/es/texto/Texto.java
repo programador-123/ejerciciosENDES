@@ -27,6 +27,22 @@ public class Texto {
 		this.contenido = "";
 	}
 
+	public Texto(String contenido, int maxLongitud) {
+		// TODO Auto-generated constructor stub
+		if (contenido == null)
+			throw new IllegalArgumentException("contenidoInicial no puede ser null");
+		this.contenido = contenido;
+		this.maxLongitud = maxLongitud;
+	}
+
+	public String getContenido() {
+		return contenido;
+	}
+
+	public int longitud() {
+		return contenido.length();
+	}
+
 
 
 
